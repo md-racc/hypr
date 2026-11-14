@@ -5,6 +5,9 @@
 # Per-device symlink (points to conf/machines/<hostname>/)
 conf/machine
 
+# Rendered by wallust (templates/hyprtoolkit.conf) on every `theme`
+hyprtoolkit.conf
+
 # Editor artifacts
 *.swp
 *.swo

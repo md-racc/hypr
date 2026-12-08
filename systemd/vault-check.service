@@ -1,0 +1,17 @@
+[Unit]
+Description=Vault setup health check (dotfiles vw-setup --check --notify)
+PartOf=graphical-session.target
+# after fnott: a failed check is one critical notification
+After=graphical-session.target fnott.service
+ConditionEnvironment=WAYLAND_DISPLAY
+ConditionPathExists=%h/.local/bin/vw-setup
+
+[Service]
+Type=oneshot
+# Reads only, never unlocks. Silent when every check passes; exit 1 = it has notified, which is not a
+# unit failure (failed-units-check would report it a second time).
+ExecStart=%h/.local/bin/vw-setup --check --notify
+SuccessExitStatus=1
+
+[Install]
+WantedBy=graphical-session.target

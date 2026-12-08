@@ -35,6 +35,7 @@ shutdown ordering — without adopting uwsm. The launcher stays
 | cliphist-text.service | `systemd/` | clipboard history (text) |
 | cliphist-image.service | `systemd/` | clipboard history (image) |
 | nextcloud-client.service | `systemd/` | file sync: `scripts/nc-sync` (sync at start, after local changes, every 5 min; `NC_URL`/`NC_USER`/`NC_PASSWORD` from `~/.config/nextcloud-sync.env`) |
+| vault-check.service | `systemd/` | once at login: `vw-setup --check --notify` (dotfiles). Silent when the vault's pieces work (fuzzel starts, rbw's pinentry, the picker's tools); one critical notification otherwise. Reads only, never unlocks. Skipped where `~/.local/bin/vw-setup` is missing |
 | unit-failed-notify@.service | `systemd/` | `OnFailure=` target: journal line (`journalctl --user -t unit-failed`), marker in `~/.local/state/unit-failed/`, then a best-effort critical toast (`scripts/unit-failed-notify`) |
 | failed-units-check.timer/.service | `systemd/` | 2 min after login + hourly: every failed system and user unit, reported once per failure; markers of recovered units are removed |
 | fnott.service.d/restart.conf | `systemd/` (drop-in, symlinked) | restart fnott after a compositor crash |

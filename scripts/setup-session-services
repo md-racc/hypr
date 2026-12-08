@@ -33,6 +33,7 @@ systemctl --user enable --force \
   "$repo/systemd/cliphist-text.service" \
   "$repo/systemd/cliphist-image.service" \
   "$repo/systemd/nextcloud-client.service" \
+  "$repo/systemd/vault-check.service" \
   "$repo/systemd/failed-units-check.timer"
 
 # No polkit agent on purpose: systemctl/pkexec/udisksctl prompt in the terminal

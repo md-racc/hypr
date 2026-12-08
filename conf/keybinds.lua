@@ -11,6 +11,8 @@ hl.bind("SUPER + B",      hl.dsp.exec_cmd(programs.browser))
 hl.bind("SUPER + R",      hl.dsp.exec_cmd("fuzzel"))
 hl.bind("SUPER + V",      hl.dsp.exec_cmd("~/.config/hypr/scripts/clip-pick"))  -- thumbnails, Shift+Del deletes
 hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("~/.local/bin/vw"))  -- Vaultwarden picker (rbw)
+hl.bind("SUPER + ALT + V",   hl.dsp.exec_cmd("~/.local/bin/vw-grant --notify"))         -- ssh + git for 2 h
+hl.bind("SUPER + CTRL + V",  hl.dsp.exec_cmd("~/.local/bin/vw-grant --lock --notify"))  -- panic: lock the vault, end the grant
 hl.bind("SUPER + TAB",    hl.dsp.exec_cmd("~/.config/hypr/scripts/window-switcher"))
 hl.bind("SUPER + X",      hl.dsp.submap("power"))
 hl.bind("SUPER + W",      hl.dsp.submap("resize"))

@@ -33,7 +33,9 @@
 | `SUPER+B` | Browser (`firefox`) |
 | `SUPER+R` | App launcher (`fuzzel`) |
 | `SUPER+V` | Clipboard history picker (`scripts/clip-pick`: cliphist → fuzzel → paste-ready). Images show a thumbnail. In the picker: `Shift+Delete` deletes the entry and reopens, `Ctrl+Shift+Delete` wipes the history (asks first). History is capped at 300 entries |
-| `SUPER+SHIFT+V` | Vaultwarden picker (`~/.local/bin/vw`: rbw → fuzzel, fingerprint unlock) |
+| `SUPER+SHIFT+V` | Vaultwarden picker (`~/.local/bin/vw`: rbw → fuzzel; unlock = type the master password) |
+| `SUPER+ALT+V` | "ssh + git now" for 2 h (`vw-grant --notify`: asks for the master password if the vault is locked, then a notification with the result) |
+| `SUPER+CTRL+V` | Panic key (`vw-grant --lock --notify`): lock the vault (both rbw profiles), clear the git cache, drop the ssh key from the agent |
 | `SUPER+Tab` | Window switcher (fuzzel list of open windows) |
 
 ---

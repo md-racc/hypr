@@ -24,6 +24,9 @@ hl.window_rule({
     center = true,
 })
 
+-- The vault's unlock prompt when fuzzel can't start: pinentry-curses in a kitty window (dotfiles pinentry-auto)
+hl.window_rule({ name = "vw-pinentry", match = { class = "^vw-pinentry$" }, float = true, center = true })
+
 -- Browser extensions
 hl.window_rule({
     name  = "bitwarden-popup",

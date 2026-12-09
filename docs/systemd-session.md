@@ -39,6 +39,7 @@ shutdown ordering — without adopting uwsm. The launcher stays
 | unit-failed-notify@.service | `systemd/` | `OnFailure=` target: journal line (`journalctl --user -t unit-failed`), marker in `~/.local/state/unit-failed/`, then a best-effort critical toast (`scripts/unit-failed-notify`) |
 | failed-units-check.timer/.service | `systemd/` | 2 min after login + hourly: every failed system and user unit, reported once per failure; markers of recovered units are removed |
 | fnott.service.d/restart.conf | `systemd/` (drop-in, symlinked) | restart fnott after a compositor crash |
+| org.freedesktop.Notifications.service | `dbus-1/services/` (D-Bus service file, symlinked into `~/.local/share/dbus-1/services/`) | a notification sent while fnott is down starts `fnott.service`, not a bare `/usr/bin/fnott`: nothing is spawned before the compositor is up, and after a crash the unit's restart rules apply |
 | hyprsunset.service.d/restart.conf | `systemd/` (drop-in, symlinked) | restart hyprsunset every 2 s (not 100 ms) after a compositor crash, so the start limit holds |
 | hypridle.service.d/crash-logs.conf | `systemd/` (drop-in, symlinked) | `ExecStartPre`: `scripts/hypr-crash-logs` saves a crashed Hyprland's log (`/run` only) to `~/.local/state/hypr-crashes/` |
 

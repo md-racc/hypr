@@ -23,6 +23,12 @@ mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/fnott.service.d"
 ln -sfn "$repo/systemd/fnott.service.d/restart.conf" \
   "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/fnott.service.d/restart.conf"
 
+# D-Bus activation of the notification daemon goes through fnott.service: this file wins over the packaged
+# /usr/share/dbus-1/services/fnott.service, which runs /usr/bin/fnott outside the unit.
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/dbus-1/services"
+ln -sfn "$repo/dbus-1/services/org.freedesktop.Notifications.service" \
+  "${XDG_DATA_HOME:-$HOME/.local/share}/dbus-1/services/org.freedesktop.Notifications.service"
+
 # Drop-in for the packaged hypridle.service: save a crashed Hyprland's log on hypridle's restart.
 mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/hypridle.service.d"
 ln -sfn "$repo/systemd/hypridle.service.d/crash-logs.conf" \
@@ -54,4 +60,6 @@ else
 fi
 
 systemctl --user daemon-reload
+# the session bus reads service files at start: reload it for the notification service file above
+busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig >/dev/null 2>&1 || true
 echo "done — relogin, or follow the live-takeover steps in docs/systemd-session.md"

@@ -1,0 +1,10 @@
+# Overrides the packaged /usr/share/dbus-1/services/fnott.service (linked into
+# ~/.local/share/dbus-1/services/ by scripts/setup-session-services). The packaged file has no
+# SystemdService=, so a notification sent while fnott is down made D-Bus spawn /usr/bin/fnott itself,
+# outside fnott.service: before the compositor is up it died six times in a row (a notice sent at
+# login, 2026-12-09), and after a compositor crash it ran without the unit's Restart= and OnFailure=.
+# With SystemdService= the activation starts fnott.service, which has ConditionEnvironment=WAYLAND_DISPLAY.
+[D-BUS Service]
+Name=org.freedesktop.Notifications
+Exec=/usr/bin/fnott
+SystemdService=fnott.service
